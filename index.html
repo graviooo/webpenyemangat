@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 AM, Little Sunshine 🌙✨</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF7', softyellow: '#FFF3B0', babyblue: '#CFE8FF',
+            peach: '#FFD6BA', softpink: '#FADADD', lavender: '#E5DEFF',
+            twilight: '#232946', twilightMid: '#3B426E', cocoa: '#4A3F4B'
+          },
+          fontFamily: { display: ['Fredoka', 'Quicksand', 'sans-serif'], body: ['Quicksand', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Quicksand', sans-serif; color: #4A3F4B; background: linear-gradient(180deg, #232946 0%, #3B426E 22%, #6E6A9E 42%, #FADADD 68%, #FFFDF7 100%); overflow-x: hidden; }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
+    @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes riseUp { from{transform:translateY(40px) scale(.92);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
+    @keyframes driftCloud { 0%,100%{transform:translateX(-12%)} 50%{transform:translateX(12%)} }
+    @keyframes twinkle { 0%,100%{opacity:.35;transform:scale(.85)} 50%{opacity:1;transform:scale(1.15)} }
+    @keyframes fadeInText { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes swayFlower { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+    @keyframes popBloom { 0%{transform:scale(.3) translateY(12px);opacity:0} 70%{transform:scale(1.08) translateY(-2px);opacity:1} 100%{transform:scale(1) translateY(0);opacity:1} }
+    @keyframes wingFlap { 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(.45)} }
+    @keyframes waterDrop { 0%{transform:translateY(-12px);opacity:0} 30%{opacity:1} 100%{transform:translateY(22px);opacity:0} }
+    @keyframes particleFloat { 0%{transform:translate(0,0) scale(.7);opacity:1} 100%{transform:translate(var(--tx),var(--ty)) scale(1.25);opacity:0} }
+    .anim-float { animation: floatSlow 5s ease-in-out infinite; }
+    .anim-rise { animation: riseUp 1.6s cubic-bezier(.22,1,.36,1) forwards; }
+    .anim-cloud-1 { animation: driftCloud 22s ease-in-out infinite; }
+    .anim-cloud-2 { animation: driftCloud 30s ease-in-out infinite reverse; }
+    .anim-fade { animation: fadeInText .9s ease-out forwards; }
+    .anim-sway { transform-origin: bottom center; animation: swayFlower 3.6s ease-in-out infinite; }
+    .anim-bloom { animation: popBloom .55s cubic-bezier(.34,1.56,.64,1) forwards; }
+    .anim-wing { transform-origin: center; animation: wingFlap .32s ease-in-out infinite; }
+    .envelope-flap { transform-origin: top center; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+    .envelope-open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+    .letter-paper { transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .5s ease; }
+    .envelope-open .letter-paper { transform: translateY(-88px); opacity: 1; }
+    .pastel-card { background: rgba(255,253,247,.9); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,.85); box-shadow: 0 12px 32px rgba(59,66,110,.1); }
+    .star-particle { position: fixed; pointer-events: none; z-index: 9999; animation: particleFloat .75s ease-out forwards; }
+    .butterfly { position: absolute; pointer-events: none; transition: left 3.5s ease-in-out, top 3.5s ease-in-out, transform .8s ease; }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-peach selection:text-cocoa">
+
+  <header class="sticky top-0 z-40 px-4 py-3">
+    <nav class="max-w-4xl mx-auto rounded-full bg-cream/85 backdrop-blur-md border border-white/80 shadow-sm px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <a href="#home" class="flex items-center gap-2 font-display font-semibold text-base sm:text-lg text-twilight shrink-0">
+        <span class="text-xl">🌙</span><span>3 AM Sunshine</span>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-5 text-sm font-semibold text-cocoa">
+        <a href="#home" class="hover:text-twilightMid px-2 py-1 rounded-full hover:bg-babyblue/40 transition-colors">Home</a>
+        <a href="#motivation" class="hover:text-twilightMid px-2 py-1 rounded-full hover:bg-softyellow/50 transition-colors">Motivation</a>
+        <a href="#garden" class="hover:text-twilightMid px-2 py-1 rounded-full hover:bg-softpink/50 transition-colors">Garden</a>
+      </div>
+      <button id="btn-music" type="button" class="sparkle-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lavender hover:bg-peach/70 text-twilight text-xs sm:text-sm font-semibold transition-all hover:scale-105 active:scale-95 shrink-0">
+        <span id="music-icon">🎵</span><span id="music-label">Play</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Untuk audio lokal, isi src="file-musik.mp3" -->
+  <audio id="local-audio" loop preload="none"></audio>
+
+  <main class="max-w-4xl mx-auto px-4 pb-20 space-y-14">
+
+    <!-- 1. 3 AM GREETING -->
+    <section id="home" class="relative pt-6 pb-8 text-center">
+      <div id="star-field" class="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl"></div>
+      <div class="relative h-56 sm:h-64 flex items-center justify-center">
+        <svg class="anim-cloud-1 absolute left-2 sm:left-10 top-8 w-28 sm:w-36 opacity-80 pointer-events-none" viewBox="0 0 160 80" fill="none"><path d="M35 65H128C142 65 152 55 152 42C152 30 142 21 130 21C126 10 115 3 102 3C86 3 73 14 70 28C66 25 60 23 54 23C38 23 26 35 26 49C26 50 26 51 26 52C18 53 12 58 12 65H35Z" fill="#E5DEFF"/></svg>
+        <svg class="anim-cloud-2 absolute right-2 sm:right-10 top-14 w-24 sm:w-32 opacity-75 pointer-events-none" viewBox="0 0 160 80" fill="none"><path d="M35 65H128C142 65 152 55 152 42C152 30 142 21 130 21C126 10 115 3 102 3C86 3 73 14 70 28C66 25 60 23 54 23C38 23 26 35 26 49C26 50 26 51 26 52C18 53 12 58 12 65H35Z" fill="#FADADD"/></svg>
+        <div class="anim-rise relative z-10"><div class="anim-float">
+          <svg class="w-40 h-40 sm:w-48 sm:h-48 drop-shadow-[0_0_28px_rgba(255,243,176,0.65)]" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="105" r="72" fill="#FFF3B0" fill-opacity=".25"/>
+            <g stroke="#FFF3B0" stroke-width="6" stroke-linecap="round"><line x1="100" y1="22" x2="100" y2="34"/><line x1="100" y1="176" x2="100" y2="188"/><line x1="22" y1="105" x2="34" y2="105"/><line x1="166" y1="105" x2="178" y2="105"/><line x1="45" y1="50" x2="54" y2="59"/><line x1="146" y1="151" x2="155" y2="160"/><line x1="155" y1="50" x2="146" y2="59"/><line x1="54" y1="151" x2="45" y2="160"/></g>
+            <circle cx="100" cy="105" r="52" fill="#FFF3B0" stroke="#F7D774" stroke-width="4"/>
+            <path d="M58 76 C68 38, 126 36, 146 66 L156 56 C158 54, 162 58, 158 63 L142 78 C118 68, 82 68, 58 76Z" fill="#CFE8FF" stroke="#9AC8F5" stroke-width="3"/>
+            <circle cx="159" cy="57" r="7" fill="#FFFDF7"/>
+            <path d="M77 104 Q83 97 89 104 M111 104 Q117 97 123 104" stroke="#4A3F4B" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="73" cy="113" rx="7" ry="4.5" fill="#FFB5C2" opacity=".75"/><ellipse cx="127" cy="113" rx="7" ry="4.5" fill="#FFB5C2" opacity=".75"/>
+            <path d="M93 114 Q100 121 107 114" stroke="#4A3F4B" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="88" y="130" width="24" height="18" rx="5" fill="#FFD6BA" stroke="#E8AE8B" stroke-width="2.5"/>
+            <path d="M112 135 C119 135, 119 144, 112 144" stroke="#E8AE8B" stroke-width="2.5"/>
+            <path d="M96 124 Q98 119 96 116 M104 124 Q106 119 104 116" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </div></div>
+      </div>
+      <div class="anim-fade space-y-3 max-w-xl mx-auto relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/20 backdrop-blur-sm border border-white/30 text-softyellow text-xs sm:text-sm font-semibold">
+          <span id="time-badge">03:00 AM • Dini Hari yang Tenang</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold text-cream drop-shadow-sm leading-tight">Good 3 AM, Little Sunshine! ✨</h1>
+        <p id="dynamic-greeting" class="text-base sm:text-lg text-babyblue font-medium leading-relaxed"></p>
+      </div>
+    </section>
+
+    <!-- 2. MOOD CHECK -->
+    <section id="mood" class="pastel-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-twilight">How are you feeling today?</h2>
+      <p class="text-sm text-cocoa/75 mt-1">Di jam sunyi seperti ini, pilih aja perasaanmu sekarang. Aku di sini buat dengerin.</p>
+      <div id="mood-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6"></div>
+      <div id="mood-message-box" class="mt-6 p-5 rounded-2xl bg-cream border border-peach/60 text-cocoa text-base font-medium leading-relaxed hidden"></div>
+    </section>
+
+    <!-- 3. DAILY MOTIVATION -->
+    <section id="motivation" class="pastel-card rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-twilightMid bg-softyellow px-3 py-1 rounded-full">3 AM Affirmations</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-twilight mt-2">Daily Motivation 💛</h2>
+        </div>
+        <span id="deck-counter" class="text-xs font-semibold text-cocoa/70 bg-babyblue/40 px-3 py-1 rounded-full self-start sm:self-auto">1 / 8</span>
+      </div>
+      <div id="motivation-box" class="bg-gradient-to-br from-softyellow/40 via-cream to-softpink/35 border-2 border-white rounded-2xl p-6 sm:p-8 text-center min-h-[140px] flex items-center justify-center">
+        <p id="motivation-text" class="font-display text-xl sm:text-2xl text-twilight leading-snug">"Don't compare your chapter 1 to someone else's chapter 20."</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <button id="btn-give-motivation" type="button" class="sparkle-btn px-6 py-3 rounded-full bg-peach hover:bg-softyellow text-twilight font-display font-semibold text-base shadow-sm transition-all hover:scale-105 active:scale-95">✨ Give Me Motivation</button>
+        <button id="btn-save-motivation" type="button" class="sparkle-btn px-5 py-3 rounded-full bg-cream hover:bg-softpink/50 border-2 border-softpink text-cocoa font-semibold text-sm transition-all hover:scale-105 active:scale-95">🤍 Save Favorite</button>
+      </div>
+      <div id="favorites-wrapper" class="mt-6 pt-5 border-t border-peach/40 hidden">
+        <h3 class="font-display text-base font-semibold text-twilight mb-3">Pesan Favoritmu (<span id="fav-count">0</span>)</h3>
+        <ul id="favorites-list" class="space-y-2 text-sm text-cocoa"></ul>
+      </div>
+    </section>
+
+    <!-- 4. LITTLE SECRET LETTER (BIBLE VERSES) -->
+    <section id="letter" class="pastel-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-twilight">Little Secret Letter 💌</h2>
+      <p class="text-sm text-cocoa/75 mt-1 mb-12">Ada ayat penguat hati buat kamu yang masih melek di jam 3 pagi. Klik amplopnya ya!</p>
+      <div class="relative max-w-sm mx-auto pt-14 pb-4">
+        <div id="envelope-wrapper" class="relative w-72 sm:w-80 h-48 mx-auto cursor-pointer select-none" role="button" tabindex="0" aria-label="Buka amplop ayat Alkitab">
+          <div class="absolute inset-0 bg-peach rounded-2xl shadow-md border-2 border-white"></div>
+          <div class="letter-paper absolute left-3 right-3 top-3 bg-cream rounded-xl p-4 shadow-md border border-softpink text-left opacity-0 z-10">
+            <p id="letter-verse-ref" class="font-display text-xs sm:text-sm text-twilight font-semibold mb-1">Mazmur 4:9 ✨</p>
+            <p id="letter-verse-text" class="text-xs sm:text-sm text-cocoa leading-relaxed"></p>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-softpink to-peach rounded-b-2xl border-t-2 border-white/70 z-20 flex items-center justify-center">
+            <span id="envelope-seal" class="w-10 h-10 rounded-full bg-cream shadow flex items-center justify-center text-lg transition-transform hover:scale-110">💖</span>
+          </div>
+          <div class="envelope-flap absolute inset-x-0 top-0 h-28 z-30 pointer-events-none">
+            <svg viewBox="0 0 320 112" class="w-full h-full drop-shadow-sm" preserveAspectRatio="none"><path d="M4 4 L160 98 L316 4 Z" fill="#FADADD" stroke="#FFF" stroke-width="3" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-col items-center gap-2.5">
+          <p id="envelope-hint" class="text-xs font-semibold text-cocoa/70">Klik amplop untuk membuka ayat penguat ✨</p>
+          <button id="btn-next-verse" type="button" class="sparkle-btn hidden px-4 py-1.5 rounded-full bg-softyellow hover:bg-peach text-twilight text-xs font-semibold shadow-sm transition-all hover:scale-105 active:scale-95">✨ Ganti Ayat Alkitab</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LITTLE SUNSHINE GARDEN -->
+    <section id="garden" class="pastel-card rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-twilight">Little Sunshine Garden 🌷</h2>
+          <p class="text-sm text-cocoa/75 mt-1">Tanam bunga di taman jam 3 pagi dan siram agar tumbuh membawa kalimat positif.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-plant" type="button" class="sparkle-btn px-4 py-2.5 rounded-full bg-softyellow hover:bg-peach text-twilight font-display font-semibold text-sm shadow-sm transition-all hover:scale-105 active:scale-95">🌱 Tanam Bunga</button>
+          <button id="btn-water" type="button" class="sparkle-btn px-4 py-2.5 rounded-full bg-babyblue hover:bg-lavender text-twilight font-display font-semibold text-sm shadow-sm transition-all hover:scale-105 active:scale-95">💧 Siram Taman</button>
+        </div>
+      </div>
+      <div id="garden-stage" class="relative rounded-3xl overflow-hidden border-2 border-white bg-gradient-to-b from-babyblue/45 via-cream to-softyellow/40 min-h-[260px] p-5 flex flex-col justify-between">
+        <div id="butterfly-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+        <div id="water-layer" class="absolute inset-0 pointer-events-none z-30"></div>
+        <div id="garden-quote-bubble" class="relative z-10 self-center bg-cream/95 border border-softpink px-4 py-2.5 rounded-2xl shadow-sm text-center max-w-md text-xs sm:text-sm font-semibold text-cocoa">
+          Taman masih sepi. Klik "Tanam Bunga" untuk menumbuhkan bunga pertamamu! 🌸
+        </div>
+        <div id="flowers-grid" class="relative z-10 flex flex-wrap items-end justify-center gap-4 sm:gap-6 pt-10 pb-3 min-h-[140px]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#BEE3BA] to-[#D8F3DC] border-t border-white/70"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-cocoa/70 pt-2">Dibuat hangat untuk menemani dini harimu • 3 AM, Little Sunshine 🌙</footer>
+  </main>
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const burst = (x, y, icons = ['✨', '⭐', '💛', '🌸'], count = 6, spread = 40) => {
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('span');
+          p.className = 'star-particle text-sm';
+          p.textContent = icons[i % icons.length];
+          const a = (Math.PI * 2 * i) / count + Math.random() * 0.4, d = spread + Math.random() * 30;
+          p.style.cssText = `left:${x}px;top:${y}px;--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d}px`;
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 780);
+        }
+      };
+
+      // 1. Stars & Time Greeting
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('span');
+        s.textContent = i % 3 === 0 ? '✦' : '•';
+        s.className = 'absolute text-softyellow select-none';
+        s.style.cssText = `left:${Math.random()*96}%;top:${Math.random()*75}%;font-size:${8+Math.random()*8}px;animation:twinkle ${2+Math.random()*3}s ease-in-out ${Math.random()*2}s infinite`;
+        $('star-field').appendChild(s);
+      }
+      const updateGreeting = () => {
+        const now = new Date(), h = now.getHours();
+        const t = `${String(h).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const [lbl, msg] = h < 5 ? ['Dini Hari (3 AM Vibes)', 'Di jam sunyi menjelang jam 3 pagi ini, nggak ada yang menuntutmu buru-buru. Kamu aman, tarik napas pelan ya.']
+          : h < 11 ? ['Pagi yang Lembut', 'Matahari mulai naik! Semoga pagimu dimulai dengan hati yang ringan dan secangkir hal baik.']
+          : h < 17 ? ['Siang & Sore', 'Jangan lupa minum air putih dan istirahat sebentar di tengah kesibukanmu hari ini.']
+          : ['Malam yang Teduh', 'Hari ini sudah selesai. Lepaskan pelan-pelan semua lelahmu malam ini ya.'];
+        $('time-badge').textContent = `${t} • ${lbl}`;
+        $('dynamic-greeting').textContent = msg;
+      };
+      updateGreeting();
+      setInterval(updateGreeting, 15000);
+      document.addEventListener('click', e => e.target.closest('.sparkle-btn') && burst(e.clientX, e.clientY));
+
+      // 2. Mood Check
+      const MOODS = [
+        ['happy', '😊', 'Happy', 'bg-softyellow/45 hover:bg-softyellow/80', "Yay, ikut senang dengarnya! Semoga rasa hangat ini awet menemani sampai pagi nanti. ✨"],
+        ['sleepy', '😴', 'Sleepy', 'bg-babyblue/45 hover:bg-babyblue/80', "Mata sudah berat ya? Kalau bisa, rebahan sebentar dan pejamkan mata. Dunia bisa menunggu sampai besok pagi. 🌙"],
+        ['sad', '😔', 'Sad', 'bg-lavender/60 hover:bg-lavender', "It's okay to have a bad day. You don't have to be happy all the time. Just remember, you're doing better than you think. 🫂"],
+        ['tired', '😫', 'Tired', 'bg-peach/50 hover:bg-peach/85', "Take a little rest. You don't have to finish everything today. One small step is still progress. ☕"],
+        ['excited', '🥰', 'Excited', 'bg-softpink/55 hover:bg-softpink/90 col-span-2 sm:col-span-1', "Senangnya lihat energi positifmu! Simpan semangatnya baik-baik, tapi jangan lupa istirahat cukup juga ya! 🥰"]
+      ];
+      MOODS.forEach(([id, emo, label, cls, reply]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `sparkle-btn mood-card flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-transparent transition-all hover:-translate-y-1 ${cls}`;
+        b.innerHTML = `<span class="text-3xl">${emo}</span><span class="text-sm font-semibold text-cocoa">${label}</span>`;
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('border-twilightMid', 'ring-2', 'ring-peach', 'scale-105'));
+          b.classList.add('border-twilightMid', 'ring-2', 'ring-peach', 'scale-105');
+          const box = $('mood-message-box');
+          box.textContent = reply;
+          box.classList.remove('hidden', 'anim-fade');
+          void box.offsetWidth;
+          box.classList.add('anim-fade');
+        });
+        $('mood-grid').appendChild(b);
+      });
+
+      // 3. Daily Motivation (Non-repeating shuffle + Favorites)
+      const QUOTES = [
+        "Don't compare your chapter 1 to someone else's chapter 20.",
+        "You're allowed to grow slowly. Just don't give up on yourself.",
+        "Today is another chance to become a better version of yourself.",
+        "Even the quietest 3 AM sky still holds a million tiny stars for you.",
+        "You survived 100% of your hardest days so far. That says a lot about your strength.",
+        "Rest is not laziness; it's how you gather light for tomorrow.",
+        "Small steps taken gently still carry you forward.",
+        "Be gentle with yourself tonight. You are doing the best you can with what you have."
+      ];
+      let deck = [], curQuote = QUOTES[0], shown = 1, favs = [];
+      try { favs = JSON.parse(localStorage.getItem('sunshine_3am_favs') || '[]'); } catch {}
+      const refill = () => { deck = QUOTES.filter(q => q !== curQuote).sort(() => Math.random() - .5); shown = 1; };
+      const syncFavs = () => {
+        $('btn-save-motivation').textContent = favs.includes(curQuote) ? '💖 Saved!' : '🤍 Save Favorite';
+        $('fav-count').textContent = favs.length;
+        $('favorites-wrapper').classList.toggle('hidden', !favs.length);
+        $('favorites-list').innerHTML = '';
+        favs.forEach((q, i) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 bg-cream/90 px-4 py-2.5 rounded-xl border border-softpink/70';
+          li.innerHTML = `<span>"${q}"</span><button type="button" class="text-cocoa/50 hover:text-twilight text-xs font-bold shrink-0">✕</button>`;
+          li.querySelector('button').addEventListener('click', () => {
+            favs.splice(i, 1);
+            try { localStorage.setItem('sunshine_3am_favs', JSON.stringify(favs)); } catch {}
+            syncFavs();
+          });
+          $('favorites-list').appendChild(li);
+        });
+      };
+      refill(); syncFavs();
+      $('btn-give-motivation').addEventListener('click', () => {
+        deck.length ? shown++ : refill();
+        curQuote = deck.pop();
+        const el = $('motivation-text');
+        el.classList.remove('anim-fade'); void el.offsetWidth;
+        el.textContent = `"${curQuote}"`; el.classList.add('anim-fade');
+        $('deck-counter').textContent = `${shown} / ${QUOTES.length}`;
+        syncFavs();
+      });
+      $('btn-save-motivation').addEventListener('click', () => {
+        const i = favs.indexOf(curQuote);
+        i === -1 ? favs.unshift(curQuote) : favs.splice(i, 1);
+        try { localStorage.setItem('sunshine_3am_favs', JSON.stringify(favs)); } catch {}
+        syncFavs();
+      });
+
+      // 4. Little Secret Letter (Bible Verses)
+      const VERSES = [
+        ['Mazmur 4:9', 'Dengan tenteram aku mau membaringkan diri, lalu segera tidur, sebab hanya Engkaulah, ya TUHAN, yang membiarkan aku diam dengan aman.'],
+        ['Matius 11:28', 'Marilah kepada-Ku, semua yang letih lesu dan berbeban berat, Aku akan memberi kelegaan kepadamu.'],
+        ['Mazmur 23:1-3', 'TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang; Ia menyegarkan jiwaku.'],
+        ['Yesaya 41:10', 'Janganlah takut, sebab Aku menyertai engkau, janganlah bimbang, sebab Aku ini Allahmu; Aku akan meneguhkan, bahkan akan menolong engkau.'],
+        ['Filipi 4:6-7', 'Janganlah hendaknya kamu kuatir tentang apapun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah dalam doa dan permohonan dengan ucapan syukur.'],
+        ['Ratapan 3:22-23', 'Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu!'],
+        ['Mazmur 121:3-4', 'Ia takkan membiarkan kakimu goyah, Penjagamu tidak akan terlelap. Sesungguhnya tidak terlelap dan tidak tertidur Penjaga Israel.'],
+        ['Yosua 1:9', 'Kuatkan dan teguhkanlah hatimu! Janganlah kecut dan tawar hati, sebab TUHAN, Allahmu, menyertai engkau, ke manapun engkau pergi.']
+      ];
+      let letterOpen = false, vIdx = 0;
+      const showVerse = i => {
+        const [ref, txt] = VERSES[i % VERSES.length];
+        $('letter-verse-ref').textContent = `${ref} ✨`;
+        $('letter-verse-text').textContent = `"${txt}"`;
+      };
+      const toggleEnv = () => {
+        letterOpen = !letterOpen;
+        $('envelope-wrapper').classList.toggle('envelope-open', letterOpen);
+        $('envelope-hint').textContent = letterOpen ? 'Klik amplop lagi untuk menutup 💌' : 'Klik amplop untuk membuka ayat penguat ✨';
+        $('btn-next-verse').classList.toggle('hidden', !letterOpen);
+        if (letterOpen) {
+          showVerse(vIdx);
+          const r = $('envelope-wrapper').getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top + r.height / 2, ['💖', '✨', '💛', '🌟'], 10, 55);
+        }
+      };
+      $('envelope-wrapper').addEventListener('click', toggleEnv);
+      $('envelope-wrapper').addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggleEnv()));
+      $('btn-next-verse').addEventListener('click', () => showVerse(++vIdx));
+
+      // 5. Little Sunshine Garden
+      const AFFIRMATIONS = [
+        'Kamu tumbuh dengan caramu sendiri, dan itu sudah cukup indah. 🌸',
+        'Setiap hal kecil yang kamu rawat hari ini akan mekar pada waktunya. 🌼',
+        'Terima kasih sudah tetap bertahan sampai jam 3 pagi ini. 🌷',
+        'Hatimu layak mendapatkan kelembutan dan ketenangan. 🌻',
+        'Pelan-pelan saja, bunga pun butuh waktu untuk mekar sempurna. 🌺',
+        'Cahaya kecilmu tetap berarti, bahkan di malam paling sunyi. ✨'
+      ];
+      const COLORS = [['#FADADD','#FFF3B0'], ['#FFF3B0','#FFD6BA'], ['#CFE8FF','#FFF3B0'], ['#FFD6BA','#FFFDF7'], ['#E5DEFF','#FFF3B0']];
+      let flowers = [];
+      const flowerSVG = (stage, [petal, center]) => stage === 0
+        ? `<svg class="w-14 h-20 anim-sway" viewBox="0 0 60 80" fill="none"><path d="M30 76V42" stroke="#76B07B" stroke-width="4" stroke-linecap="round"/><path d="M30 52C18 48,16 36,28 38" fill="#95D59B"/><path d="M30 46C42 42,44 30,32 32" fill="#76B07B"/></svg>`
+        : `<svg class="w-16 h-24 anim-sway" viewBox="0 0 80 100" fill="none"><path d="M40 95V46" stroke="#76B07B" stroke-width="4.5" stroke-linecap="round"/><path d="M40 74C24 70,22 56,38 60" fill="#95D59B"/><path d="M40 66C56 62,58 48,42 52" fill="#76B07B"/><g class="anim-bloom" style="transform-origin:40px 34px"><circle cx="40" cy="18" r="11" fill="${petal}"/><circle cx="55" cy="29" r="11" fill="${petal}"/><circle cx="49" cy="46" r="11" fill="${petal}"/><circle cx="31" cy="46" r="11" fill="${petal}"/><circle cx="25" cy="29" r="11" fill="${petal}"/><circle cx="40" cy="34" r="10" fill="${center}" stroke="#F2C14E" stroke-width="2"/><circle cx="37" cy="33" r="1.5" fill="#4A3F4B"/><circle cx="43" cy="33" r="1.5" fill="#4A3F4B"/><path d="M38 37Q40 39 42 37" stroke="#4A3F4B" stroke-width="1.5" stroke-linecap="round"/></g></svg>`;
+      const renderGarden = () => {
+        $('flowers-grid').innerHTML = '';
+        flowers.forEach(f => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sparkle-btn flex flex-col items-center hover:scale-110 transition-transform';
+          b.innerHTML = flowerSVG(f.stage, f.color);
+          b.addEventListener('click', () => $('garden-quote-bubble').textContent = f.quote);
+          $('flowers-grid').appendChild(b);
+        });
+      };
+      $('btn-plant').addEventListener('click', () => {
+        if (flowers.length >= 8) return ($('garden-quote-bubble').textContent = 'Taman sudah penuh bunga cantik! Coba siram atau klik bunganya untuk baca pesan. 🌸');
+        flowers.push({ stage: 0, quote: AFFIRMATIONS[flowers.length % AFFIRMATIONS.length], color: COLORS[flowers.length % COLORS.length] });
+        renderGarden();
+        $('garden-quote-bubble').textContent = 'Bibit ditanam! Sekarang klik "Siram Taman" biar bunganya mekar. 🌱';
+      });
+      $('btn-water').addEventListener('click', () => {
+        for (let i = 0; i < 12; i++) {
+          const d = document.createElement('span');
+          d.textContent = '💧'; d.className = 'absolute text-sm select-none';
+          d.style.cssText = `left:${10+Math.random()*80}%;top:${15+Math.random()*25}%;animation:waterDrop .8s ease-in ${Math.random()*.3}s forwards`;
+          $('water-layer').appendChild(d);
+          setTimeout(() => d.remove(), 1100);
+        }
+        if (!flowers.length) return ($('garden-quote-bubble').textContent = 'Tanam dulu satu bunga sebelum menyiram taman ya! 🌱');
+        let bloomed = false;
+        flowers.forEach(f => f.stage === 0 && (f.stage = 1, bloomed = true));
+        renderGarden();
+        $('garden-quote-bubble').textContent = bloomed ? flowers[flowers.length - 1].quote : 'Bunga-bungamu segar! Klik salah satu bunga untuk membaca afirmasi. 🌷';
+      });
+      ['#FADADD', '#FFF3B0', '#CFE8FF'].forEach((col, i) => {
+        const b = document.createElement('div');
+        b.className = 'butterfly';
+        b.style.cssText = `left:${15+i*28}%;top:${20+i*18}%`;
+        b.innerHTML = `<svg class="w-7 h-7 anim-wing" viewBox="0 0 32 32" fill="none"><ellipse cx="10" cy="13" rx="7" ry="9" fill="${col}" stroke="#4A3F4B" stroke-width="1.2"/><ellipse cx="22" cy="13" rx="7" ry="9" fill="${col}" stroke="#4A3F4B" stroke-width="1.2"/><line x1="16" y1="8" x2="16" y2="24" stroke="#4A3F4B" stroke-width="2" stroke-linecap="round"/></svg>`;
+        $('butterfly-layer').appendChild(b);
+        setInterval(() => Object.assign(b.style, { left: `${8+Math.random()*82}%`, top: `${12+Math.random()*65}%`, transform: `rotate(${(-15+Math.random()*30).toFixed(0)}deg)` }), 3200 + i * 700);
+      });
+
+      // 6. 3 AM Music (Local Audio or Tone.js Lullaby)
+      let playing = false, synth = null, loop = null, nIdx = 0;
+      const MELODY = ['C5', 'E5', 'G5', 'B4', 'A4', 'E5', 'D5', 'G4'];
+      $('btn-music').addEventListener('click', async () => {
+        const audio = $('local-audio');
+        if (audio.getAttribute('src')) {
+          playing ? (audio.pause(), playing = false) : (await audio.play(), playing = true);
+        } else if (!playing) {
+          try {
+            await Tone.start();
+            if (!synth) {
+              synth = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: .08, decay: .6, sustain: .2, release: 1.4 } }).toDestination();
+              synth.volume.value = -14;
+              loop = new Tone.Loop(t => synth.triggerAttackRelease(MELODY[nIdx++ % MELODY.length], '4n', t), '2n');
+            }
+            Tone.Transport.bpm.value = 72; loop.start(0); Tone.Transport.start(); playing = true;
+          } catch {}
+        } else {
+          Tone.Transport.pause(); playing = false;
+        }
+        $('music-icon').textContent = playing ? '⏸️' : '🎵';
+        $('music-label').textContent = playing ? 'Pause' : 'Play';
+      });
+    })();
+  </script>
+</body>
+</html>
